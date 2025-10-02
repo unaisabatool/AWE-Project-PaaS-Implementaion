@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dice Game</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin-top: 50px;
+    }
+    img {
+      width: 100px;
+      height: 100px;
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Play Game</h1>
+  <p>Dice Game</p>
+  <button style="background-color: blueviolet; border-radius: 20px; padding: 12px 20px ;" onclick="playGame()">Rematch</button>
+  <p>Click the button to play again!</p>
+  <img src="/images/dice 1.png" alt="Player 1 Dice">
+  <img src="/images/dice 1.png" alt="Player 2 Dice">
+
+  <script>
+    function playGame(){
+    // Random numbers for both players
+    var p1 = Math.floor(Math.random() * 6) + 1;
+    var p2 = Math.floor(Math.random() * 6) + 1;
+
+    // Image paths
+    var img1Path = "/images/dice " + p1 + ".png";
+    var img2Path = "/images/dice " + p2 + ".png";
+
+    // Update images
+    var diceImages = document.querySelectorAll("img");
+    diceImages[0].setAttribute("src", img1Path);
+    diceImages[1].setAttribute("src", img2Path);
+
+    // Decide winner
+    if (p1 > p2) {
+      document.querySelector("h1").textContent = "Player 1 Wins!";
+    } else if (p2 > p1) {
+      document.querySelector("h1").textContent = "Player 2 Wins!";
+    } else {
+      document.querySelector("h1").textContent = "Draw!";
+    }
+  };
+  
+  </script>
+
+</body>
+</html>
